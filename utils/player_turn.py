@@ -43,7 +43,7 @@ def player_card_drawing(player_hand, shuffled_deck, card_values):
                 return player_hand, shuffled_deck, card_values
 
         # choice for drawing card
-        if player_value < 21:
+        if player_value <= 21:
             draw_card = choice("draw a card?", "drawing card\n", "standing\n")
 
             # draws card
