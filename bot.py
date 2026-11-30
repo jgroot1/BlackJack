@@ -1,47 +1,39 @@
 import random
 
-#Q(S,A) = Q(S,A) + α * (R + γ Q(S′,A′) − Q(S,A))
+# creates the state of the hand
+def state_maker(player_hand, dealer_hand, card_values, soft_ace):
 
-#state = (player_value, dealer_value, usable_ace)
+    # looks if the ace in the players hand is worth 11 or 1
+    for ace in ["Ace of hearts", "Ace of spades", "Ace of diamonds", "Ace of clubs"]:
+        if ace in player_hand and card_values[ace] == 11:
+            soft_ace = True
+        else:
+            soft_ace = False
 
-# chooses an action
-# state -> player_hand_value, dealer_value, usable_ace
-# action = choose_action(state, epsilon)
-def choose_action(state, epsilon, q_table4):
+    # creates the player and dealer values
+    player_value = sum(card_values[card] for card in player_hand)
+    dealer_value = sum(card_values[card] for card in dealer_hand)
 
-    if random.random() < epsilon:
+    state = (player_value, dealer_value, soft_ace)
+    return state
+
+# chooses an action based on the q table and with degrading randomness
+def choose_action(state, epsilon, q_table):
+
+    # gets the q value for hit and stand for the currant state. (how good the decision is, higher is a better decision)
+    hit = q_table.get((state, "hit"), 1)
+    stand = q_table.get((state, "stand"), 1)
+
+    # compares the q values and outputs the best decision or random if both have the same q value
+    if hit > stand:
+        action = "hit",
+    elif hit < stand:
+        action = "stand"
+    else:
+        action = "random"
+
+    # creates a random decision for randomized training and when the q values of hit and stand are the same
+    if random.random() < epsilon or action == "random":
         epsilon *= 0.9995 if epsilon > 0.01 else 0.01
-        print(epsilon)
-        print("random action")
-        return random.choice(["hit", "stand"])
-
-    return max(["hit", "stand"], key=lambda action: q_table.get((state, action), 0))
-
-
-
-
-player_value = sum(card_values[player] for player in player_hand)
-            dealer_value = sum(card_values[card] for card in dealer_hand)
-            for ace in ["Ace of hearts", "Ace of spades", "Ace of diamonds", "Ace of clubs"]:
-                if ace in player_hand and card_values[ace] == 11:
-                    usable_ace = True
-                else:
-                    usable_ace = False
-            state = (player_value, dealer_value, usable_ace)
-
-
-learn_rate = 0.1,
-rewards  = {"player": 1, "draw": -0.5, "dealer": -1}[winner]
-discount_factor = 1
-
-
-state = (player_value, dealer_hand, usable_ace)
-
-
-def Q_learn(state, winner):
-
-
-    Q(state, action) = Q(state, action) + learn_rate * (reward + discount_factor * Q(state, action) - Q(state, action))
-
-    return Q(state, action)
-
+        action = random.choice(["hit", "stand"])
+    return action
