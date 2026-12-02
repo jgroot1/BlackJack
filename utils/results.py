@@ -1,6 +1,7 @@
-# function for giving the resuelts of the blackjack game
-def results(player_hand, dealer_hand, card_values, wins):
-    print("\n---------- results ----------\n")
+from utils.print_when_player_plays import print_when_player_plays
+# function for giving the results of the blackjack game
+def results(player_hand, dealer_hand, card_values, wins, bot_plays):
+    print_when_player_plays("\n---------- results ----------\n", bot_plays)
 
     if (player_hand in ["bust", "blackjack"] or
         dealer_hand in ["bust", "blackjack"]):
@@ -20,16 +21,17 @@ def results(player_hand, dealer_hand, card_values, wins):
 
     else:
         # used when the player and dealer both have a hand of cards instead of blackjack or bust
-        player_value = sum(card_values[player] for player in player_hand)
+        player_value = sum(card_values[card] for card in player_hand)
         dealer_value = sum(card_values[card] for card in dealer_hand)
 
         # print the players and the dealers hand
-        print(" ---player hand---\n"
-              f"{" ,".join(player_hand)}\n"
-              f"Hand value: {player_value}\n\n"
-              " ---dealer hand---\n"
-              f"{" ,".join(dealer_hand)}\n"
-              f"Hand value: {dealer_value}\n")
+        print_when_player_plays(" ---player hand---\n"
+            f"{" ,".join(player_hand)}\n"
+            f"Hand value: {player_value}\n\n"
+            " ---dealer hand---\n"
+            f"{" ,".join(dealer_hand)}\n"
+            f"Hand value: {dealer_value}\n",
+            bot_plays)
 
         # outputs who has won
         if player_value >= dealer_value:
@@ -41,15 +43,16 @@ def results(player_hand, dealer_hand, card_values, wins):
 
     # prints who has won
     if winner in ["dealer", "player"]:
-        print(winner, "has won!\n")
+        print_when_player_plays(f"{winner}, has won!\n", bot_plays)  # type: ignore[unbound-local-variable]
     else:
-        print("Draw!\n")
+        print_when_player_plays("Draw!\n", bot_plays)
 
     # prints and counts the amount each person has won
     wins[winner] += 1
-    print(
+    print_when_player_plays(
         f"You have won {wins["player"]} times\n"
         f"dealer has won {wins["dealer"]} times\n"
-        f"there were {wins["draw"]} draws\n")
+        f"there were {wins["draw"]} draws\n",
+        bot_plays)
 
     return winner
