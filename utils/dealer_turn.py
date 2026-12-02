@@ -2,31 +2,6 @@ from utils.ace_converter import ace_converter
 from utils.print_when_player_plays import print_when_player_plays
 
 
-# draws 2 cards for the dealer checks for 21 and shows only the first card
-def dealer_start(shuffled_deck, card_values, bot_plays):
-    # gives 2 cards to the dealer
-    dealer_hand = shuffled_deck[:2]
-    shuffled_deck = shuffled_deck[2:]
-    print_when_player_plays(f"----------dealer hand ---------", bot_plays)
-
-    # checks for 21
-    if card_values[dealer_hand[0]] + card_values[dealer_hand[1]] == 21:
-        print_when_player_plays(
-            "dealer has blackjack\n"
-            f"dealer hand: {" and ".join(dealer_hand)}\n",
-            bot_plays)
-        dealer_hand = "blackjack"
-
-    # prints the dealers card
-    else:
-        print_when_player_plays(
-            f"dealer hand {dealer_hand[0]}\n"
-            f"Dealer hand value {card_values[dealer_hand[0]]}\n",
-            bot_plays)
-
-    return dealer_hand, shuffled_deck
-
-
 # the turn for the dealer
 def dealer_turn(dealer_hand, shuffled_deck, card_values, player_hand, bot_plays):
     # skips dealer turn if the dealer has blackjack or player is bust

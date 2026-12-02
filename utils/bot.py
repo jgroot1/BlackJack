@@ -1,8 +1,8 @@
 import random
 
+
 # creates the state of the hand
 def state_maker(player_hand, dealer_hand, card_values, soft_ace):
-
     # looks if the ace in the players hand is worth 11 or 1
     for ace in ["Ace of hearts", "Ace of spades", "Ace of diamonds", "Ace of clubs"]:
         if ace in player_hand and card_values[ace] == 11:
@@ -17,10 +17,11 @@ def state_maker(player_hand, dealer_hand, card_values, soft_ace):
     state = (player_value, dealer_value, soft_ace)
     return state
 
+
 # chooses an action based on the q table and with degrading randomness
 def choose_action(state, epsilon, q_table):
-
     # gets the q value for hit and stand for the currant state. (how good the decision is, higher is a better decision)
+    # automatically choices if one hasn't been chosen before (,1)
     hit = q_table.get((state, "hit"), 1)
     stand = q_table.get((state, "stand"), 1)
 

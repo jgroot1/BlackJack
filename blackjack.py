@@ -1,8 +1,9 @@
 from utils.choice import choice
-from utils.dealer import dealer_start, dealer_turn
-from utils.player_turn import setup_player_turn, player_card_drawing
+from utils.dealer_turn import dealer_turn
+from utils.player_turn import player_turn
 from utils.results import results
-from utils.setup import one_time_setup, one_time_bot_setup, game_reset_setup
+from utils.game_setup import one_time_setup, one_time_bot_setup, game_reset_setup
+from utils.player_and_dealer_setup import player_and_dealer_setup
 
 
 def blackjack():
@@ -20,20 +21,19 @@ def blackjack():
         # resets the cards
         card_values, shuffled_deck = game_reset_setup(deck, suits)
 
-        # dealer draws 2 checks for 21 and shows 1 card
-        dealer_hand, shuffled_deck = dealer_start(shuffled_deck, card_values, bot_plays)
-
-        # setup for the players turn
-        player_hand, shuffled_deck, card_values, start_player_turn = setup_player_turn(shuffled_deck, card_values, dealer_hand, bot_plays)
+        # draws cards for the player and dealer and checks for blackjack
+        player_hand, dealer_hand, shuffled_deck, card_values, start_player_turn = (
+            player_and_dealer_setup(shuffled_deck, card_values, bot_plays))
 
         # starts the turn, and skips if the dealer has blackjack (auto lose)
         if start_player_turn:
-
             # starts the player turn if the player gets a turn (will not get a turn on (dealer)blackjack)
-            player_hand, shuffled_deck, card_values = player_card_drawing(player_hand, shuffled_deck, card_values, bot_plays)
+            player_hand, shuffled_deck, card_values = (
+                player_turn(player_hand, shuffled_deck, card_values, bot_plays))
 
             # dealers turn
-            dealer_hand, shuffled_deck, card_values = dealer_turn(dealer_hand, shuffled_deck, card_values, player_hand, bot_plays)
+            dealer_hand, shuffled_deck, card_values = (
+                dealer_turn(dealer_hand, shuffled_deck, card_values, player_hand, bot_plays))
 
             # outputs a winner, the winner value is not in use
             winner = results(player_hand, dealer_hand, card_values, wins, bot_plays)
