@@ -15,15 +15,16 @@ def blackjack():
 
     # extra setup for the bot
     if bot_plays:
-        epsilon, learn_rate, rewards, discount_factor, q_table = one_time_bot_setup()
+        epsilon, learn_rate, rewards, q_table = one_time_bot_setup()
 
     # game loop
     #play = True
-    for i in range(20):
+    for i in range(10000):
 
     #while play:
         # resets the cards
         card_values, shuffled_deck = game_reset_setup(deck, suits)
+
         # draws cards for the player and dealer and checks for blackjack
         player_hand, dealer_hand, shuffled_deck, card_values, start_game, wins = (
             player_and_dealer_setup(shuffled_deck, card_values, bot_plays, wins))
@@ -32,8 +33,10 @@ def blackjack():
         if start_game:
             # bot turn
             if bot_plays:
-
+                # creates the state for the bot
                 state = state_maker(player_hand, dealer_hand, card_values)
+
+                # the bots turn
                 player_hand, shuffled_deck, card_values, state_action_list, epsilon = bot_turn(
                     player_hand, shuffled_deck, card_values, bot_plays, state, epsilon, q_table)
 
@@ -51,7 +54,7 @@ def blackjack():
 
             # trains the bot
             if bot_plays:
-                q_table = train(state_action_list, winner, learn_rate, rewards, discount_factor, q_table)
+                q_table = train(state_action_list, winner, learn_rate, rewards, q_table)
             # lets the user play again
             elif not bot_plays:
                 play = choice("play again",

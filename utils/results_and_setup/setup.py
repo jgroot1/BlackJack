@@ -4,7 +4,7 @@ from utils.gameplay.choice import choice
 
 
 def one_time_setup():
-    bot_plays = choice("use bot?(bot does not exist yet) (n to play yourself)",
+    bot_plays = choice("use bot? (n to play yourself)",
                        "training bot",
                        "starting game")
 
@@ -20,10 +20,9 @@ def one_time_bot_setup():
     epsilon = 0.5
     learn_rate = 0.1
     rewards = {"player": 1, "draw": -0.5, "dealer": -1}
-    discount_factor = 1
     q_table = {}
 
-    return epsilon, learn_rate, rewards, discount_factor, q_table
+    return epsilon, learn_rate, rewards, q_table
 
 
 def game_reset_setup(deck, suits):
