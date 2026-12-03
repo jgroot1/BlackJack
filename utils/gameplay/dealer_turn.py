@@ -1,5 +1,5 @@
-from utils.ace_converter import ace_converter
-from utils.print_when_player_plays import print_when_player_plays
+from utils.gameplay.ace_converter import ace_converter
+from utils.gameplay.print_when_player_plays import print_when_player_plays
 
 
 # the turn for the dealer

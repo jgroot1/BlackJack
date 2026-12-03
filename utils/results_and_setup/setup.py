@@ -1,6 +1,6 @@
 import random
 
-from utils.choice import choice
+from utils.gameplay.choice import choice
 
 
 def one_time_setup():

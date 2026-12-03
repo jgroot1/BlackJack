@@ -1,4 +1,4 @@
-from utils.print_when_player_plays import print_when_player_plays
+from utils.gameplay.print_when_player_plays import print_when_player_plays
 
 # function for giving the results of the blackjack game
 def results(player_hand, dealer_hand, card_values, wins, bot_plays):

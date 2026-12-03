@@ -1,11 +1,12 @@
-from utils.bot import state_maker, train
-from utils.bot_turn import bot_turn
-from utils.choice import choice
-from utils.dealer_turn import dealer_turn
-from utils.setup import one_time_setup, one_time_bot_setup, game_reset_setup
-from utils.player_and_dealer_setup import player_and_dealer_setup
-from utils.player_turn import player_turn
-from utils.results import results
+from utils.bot.action import state_maker
+from utils.bot.training import train
+from utils.bot.turn import bot_turn
+from utils.gameplay.choice import choice
+from utils.gameplay.dealer_turn import dealer_turn
+from utils.results_and_setup.setup import one_time_setup, one_time_bot_setup, game_reset_setup
+from utils.results_and_setup.player_and_dealer_setup import player_and_dealer_setup
+from utils.gameplay.player_turn import player_turn
+from utils.results_and_setup.results import results
 
 
 def blackjack():
@@ -18,7 +19,7 @@ def blackjack():
 
     # game loop
     #play = True
-    for i in range(10000):
+    for i in range(20):
 
     #while play:
         # resets the cards
@@ -26,7 +27,6 @@ def blackjack():
         # draws cards for the player and dealer and checks for blackjack
         player_hand, dealer_hand, shuffled_deck, card_values, start_game, wins = (
             player_and_dealer_setup(shuffled_deck, card_values, bot_plays, wins))
-
 
         # starts the turn, and skips if the dealer has blackjack (auto lose)
         if start_game:
@@ -58,8 +58,8 @@ def blackjack():
                               "restarting\n\n--------------- new game ---------------\n",
                               "exiting")
 
-
     print(q_table)
     print(wins)
+
 if __name__ == "__main__":
     blackjack()

@@ -1,4 +1,4 @@
-from utils.print_when_player_plays import print_when_player_plays
+from utils.gameplay.print_when_player_plays import print_when_player_plays
 
 
 # draws 2 cards for the  player and dealer checks for 21 and shows only the first card for the dealer

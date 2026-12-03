@@ -40,12 +40,3 @@ def choose_action(state, epsilon, q_table):
         epsilon *= 0.9995 if epsilon > 0.01 else 0.01
         action = random.choice(["hit", "stand"])
     return action, epsilon
-
-def train(state_action_list, winner, learn_rate, rewards, discount_factor, q_table):
-    for single_state_action in state_action_list:
-        try:
-            q_table[single_state_action]
-        except KeyError:
-            q_table[single_state_action] = 0
-        q_table[single_state_action] = q_table[single_state_action] + learn_rate * (rewards[winner] + discount_factor - q_table[single_state_action])
-        return q_table

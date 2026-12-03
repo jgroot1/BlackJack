@@ -1,5 +1,5 @@
-from utils.ace_converter import ace_converter
-from utils.bot import choose_action
+from utils.gameplay.ace_converter import ace_converter
+from utils.bot.action import choose_action
 
 def bot_turn(player_hand, shuffled_deck, card_values, bot_plays, state, epsilon, q_table):
     state_action_list = []

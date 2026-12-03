@@ -1,4 +1,4 @@
-from utils.print_when_player_plays import print_when_player_plays
+from utils.gameplay.print_when_player_plays import print_when_player_plays
 
 
 # converts the value of aces from 11 to 1 if the hand value is higher than 21

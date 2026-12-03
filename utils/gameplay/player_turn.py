@@ -1,6 +1,5 @@
-from utils.ace_converter import ace_converter
-from utils.choice import choice
-from utils.print_when_player_plays import print_when_player_plays
+from utils.gameplay.ace_converter import ace_converter
+from utils.gameplay.choice import choice
 
 
 # player turn loop
