@@ -1,8 +1,8 @@
 from utils.print_when_player_plays import print_when_player_plays
 
-
 # function for giving the results of the blackjack game
 def results(player_hand, dealer_hand, card_values, wins, bot_plays):
+
     print_when_player_plays("\n---------- results ----------\n", bot_plays)
 
     if (player_hand in ["bust", "blackjack"] or
@@ -36,16 +36,16 @@ def results(player_hand, dealer_hand, card_values, wins, bot_plays):
                                 bot_plays)
 
         # outputs who has won
-        if player_value >= dealer_value:
+        if player_value > dealer_value:
             winner = "player"
-        elif player_value <= dealer_value:
+        elif player_value < dealer_value:
             winner = "dealer"
         elif player_value == dealer_value:
             winner = "draw"
 
     # prints who has won
     if winner in ["dealer", "player"]:
-        print_when_player_plays(f"{winner} has won!\n", bot_plays)  # type: ignore[unbound-local-variable]
+        print_when_player_plays(f"{winner} has won!\n", bot_plays)
     else:
         print_when_player_plays("Draw!\n", bot_plays)
 
@@ -57,4 +57,4 @@ def results(player_hand, dealer_hand, card_values, wins, bot_plays):
         f"there were {wins["draw"]} draws\n",
         bot_plays)
 
-    return winner
+    return winner, wins

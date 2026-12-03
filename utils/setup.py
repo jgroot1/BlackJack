@@ -11,14 +11,14 @@ def one_time_setup():
     deck = {"Two": 2, "Three": 3, "Four": 4, "Five": 5, "Six": 6, "Seven": 7, "Eight": 8,
             "Nine": 9, "Ten": 10, "Jack": 10, "Queen": 10, "King": 10, "Ace": 11}
     suits = ["hearts", "diamonds", "clubs", "spades"]
-    wins = {"player": 0, "dealer": 0, "draw": 0}
+    wins = {"player": 0, "draw": 0, "dealer": 0}
 
     return bot_plays, deck, suits, wins
 
 
 def one_time_bot_setup():
     epsilon = 0.5
-    learn_rate = 0.1,
+    learn_rate = 0.1
     rewards = {"player": 1, "draw": -0.5, "dealer": -1}
     discount_factor = 1
     q_table = {}
