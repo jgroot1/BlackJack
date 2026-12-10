@@ -1,8 +1,8 @@
 from utils.gameplay.print_when_player_plays import print_when_player_plays
 
+
 # function for giving the results of the blackjack game
 def results(player_hand, dealer_hand, card_values, wins, bot_plays):
-
     print_when_player_plays("\n---------- results ----------\n", bot_plays)
 
     if (player_hand in ["bust", "blackjack"] or

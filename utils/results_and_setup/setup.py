@@ -2,7 +2,9 @@ import random
 
 from utils.gameplay.choice import choice
 
+# setups for the game
 
+# setup for the game that has to be done 1 time at the beginning
 def one_time_setup():
     # lets the user pick between playing themselves or using the bot
     bot_plays = choice("use bot? (n to play yourself)",
@@ -11,7 +13,7 @@ def one_time_setup():
     if bot_plays:
         # the amount of rounds the bot will play
         rounds = 1000000
-        # every this amout of rounds info will be printed to the consol
+        # every this amount of rounds info will be printed to the consol
         info_print_rounds = 50000
 
     # leave all at one
@@ -28,20 +30,20 @@ def one_time_setup():
 
     return bot_plays, deck, suits, wins, rounds, info_print_rounds
 
-
+# setup for the bot that has to be done 1 time at the beginning
 def one_time_bot_setup():
     # how random the bot will play, default is 0.5, higher = more random
     epsilon = 0.5
-    # how fast the makes changes to the q_table defuelt is 0.1 higher = biger changes on learning
-    learn_rate = 0.1
-    # rewards for the bots based on who has won, defuealt = 1, -0.5, -1
-    rewards = {"player": 1, "draw": -0.5, "dealer": -1}
+    # how fast the makes changes to the q_table default is 0.1 higher = bigger changes on learning
+    learn_rate = 0.5
+    # rewards for the bots based on who has won, default = 1, -0.5, -1
+    rewards = {"player": 1, "draw": 0, "dealer": -1}
     # creates the emtpy q_table
     q_table = {}
 
     return epsilon, learn_rate, rewards, q_table
 
-
+# setup that has to be done at the beaning of the game
 def game_reset_setup(deck, suits):
     # deck with the card values
     card_values = {f"{card} of {suit}": card_value for suit in suits for card, card_value in deck.items()}
