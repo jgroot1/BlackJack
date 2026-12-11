@@ -1,15 +1,15 @@
+from utils.bot.print_info import print_info
 from utils.bot.training import train
 from utils.bot.turn import bot_turn
 from utils.gameplay.choice import choice
 from utils.gameplay.dealer_turn import dealer_turn
-from utils.results_and_setup.setup import one_time_setup, one_time_bot_setup, game_reset_setup
-from utils.results_and_setup.player_and_dealer_setup import player_and_dealer_setup
 from utils.gameplay.player_turn import player_turn
+from utils.results_and_setup.player_and_dealer_setup import player_and_dealer_setup
 from utils.results_and_setup.results import results
-from utils.bot.print_info import print_info
+from utils.results_and_setup.setup import one_time_setup, one_time_bot_setup, game_reset_setup
+
 
 def blackjack():
-
     # setup
     bot_plays, deck, suits, wins, rounds, info_print_rounds = one_time_setup()
 
@@ -24,7 +24,7 @@ def blackjack():
         # let the bot play many times, rounds is how many rounds the bot will play, the rounds for the player is 1
         for round_num in range(rounds):
             if bot_plays:
-                print_info(wins, info_print_rounds, round_num)
+                print_info(wins, info_print_rounds, round_num, q_table)
 
             # resets the cards
             card_values, shuffled_deck = game_reset_setup(deck, suits)
@@ -64,13 +64,19 @@ def blackjack():
                                   "exiting")
 
             # ends the game if the predetermined amount of rounds has been reached
-            if bot_plays and round_num == rounds-1:
+            if bot_plays and round_num == rounds - 1:
                 play = False
 
     if bot_plays:
+        # adds a round so the info will get printed bc round 1 is counted as round_num 0
+        round_num += 1
+        # prints info of the last round
+        print_info(wins, info_print_rounds, round_num, q_table)
         return q_table
 
     elif not bot_plays:
         return None
+
+
 if __name__ == "__main__":
     q_table = blackjack()

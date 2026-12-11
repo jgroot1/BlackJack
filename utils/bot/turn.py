@@ -1,6 +1,7 @@
 from utils.bot.action import choose_action
 from utils.gameplay.ace_converter import ace_converter
 
+
 # the turn of the bot
 def bot_turn(player_hand, dealer_hand, shuffled_deck,
              card_values, bot_plays, epsilon, q_table):
@@ -23,7 +24,6 @@ def bot_turn(player_hand, dealer_hand, shuffled_deck,
 
         # creates the state
         state = (player_value, dealer_value, usable_ace)
-
 
         # chooses an action if the hand value is 21 or smaller
         if player_value <= 21:

@@ -2,6 +2,7 @@ import random
 
 from utils.gameplay.choice import choice
 
+
 # setups for the game
 
 # setup for the game that has to be done 1 time at the beginning
@@ -14,7 +15,7 @@ def one_time_setup():
         # the amount of rounds the bot will play
         rounds = 1000000
         # every this amount of rounds info will be printed to the consol
-        info_print_rounds = 50000
+        info_print_rounds = 100000
 
     # leave all at one
     if not bot_plays:
@@ -30,6 +31,7 @@ def one_time_setup():
 
     return bot_plays, deck, suits, wins, rounds, info_print_rounds
 
+
 # setup for the bot that has to be done 1 time at the beginning
 def one_time_bot_setup():
     # how random the bot will play, default is 0.5, higher = more random
@@ -42,6 +44,7 @@ def one_time_bot_setup():
     q_table = {}
 
     return epsilon, learn_rate, rewards, q_table
+
 
 # setup that has to be done at the beaning of the game
 def game_reset_setup(deck, suits):
