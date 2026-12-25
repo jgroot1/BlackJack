@@ -1,5 +1,4 @@
 from utils.gameplay.ace_converter import ace_converter
-from utils.gameplay.print_when_player_plays import print_when_player_plays
 
 
 # the turn for the dealer
@@ -10,25 +9,24 @@ def dealer_turn(dealer_hand, shuffled_deck, card_values, player_hand, bot_plays)
 
     # start dealer turn
     dealer_value = sum(card_values[card] for card in dealer_hand)
-    print_when_player_plays(
-        "----------dealer turn ---------\n"
-        f"dealer hand {", ".join(dealer_hand)}\n"
-        f"dealer value {dealer_value}",
-        bot_plays)
+    if not bot_plays:
+        print("----------dealer turn ---------\n"
+            f"dealer hand {", ".join(dealer_hand)}\n"
+            f"dealer value {dealer_value}")
 
     while True:
         # dealer draws while total card value of the dealer lower than 16
         if dealer_value <= 16:
-            print_when_player_plays(f"dealer draws {shuffled_deck[0]}\n", bot_plays)
+
+            if not bot_plays:
+                print(f"dealer draws {shuffled_deck[0]}\n")
 
             dealer_hand += [shuffled_deck.pop(0)]
             dealer_value = sum(card_values[card] for card in dealer_hand)
-
-            print_when_player_plays(
-                "----------dealer hand ---------\n"
-                f"dealer hand {", ".join(dealer_hand)}\n"
-                f"dealer value {dealer_value}\n",
-                bot_plays)
+            if not bot_plays:
+                print("----------dealer hand ---------\n"
+                    f"dealer hand {", ".join(dealer_hand)}\n"
+                    f"dealer value {dealer_value}\n")
 
         # handling hand values higher than 21 with aces
         if dealer_value > 21:
@@ -37,11 +35,17 @@ def dealer_turn(dealer_hand, shuffled_deck, card_values, player_hand, bot_plays)
 
             # dealer goes bust on higher numbers than 21
             if dealer_value > 21:
-                print_when_player_plays("dealer bust!", bot_plays)
+
+                if not bot_plays:
+                    print("dealer bust!")
+
                 dealer_hand = "bust"
                 return dealer_hand, shuffled_deck, card_values
 
         # dealer stands on 17 and higher
         elif dealer_value >= 17:
-            print_when_player_plays(f"dealer stands on {dealer_value}", bot_plays)
+
+            if not bot_plays:
+                print(f"dealer stands on {dealer_value}")
+
             return dealer_hand, shuffled_deck, card_values

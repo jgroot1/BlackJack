@@ -37,7 +37,7 @@ def one_time_bot_setup():
     # how random the bot will play, default is 0.5, higher = more random
     epsilon = 0.5
     # how fast the makes changes to the q_table default is 0.1 higher = bigger changes on learning
-    learn_rate = 0.5
+    learn_rate = 0.1
     # rewards for the bots based on who has won, default = 1, -0.5, -1
     rewards = {"player": 1, "draw": 0, "dealer": -1}
     # creates the emtpy q_table

@@ -1,6 +1,3 @@
-from utils.gameplay.print_when_player_plays import print_when_player_plays
-
-
 # draws 2 cards for the  player and dealer checks for 21 and shows only the first card for the dealer
 def player_and_dealer_setup(shuffled_deck, card_values, bot_plays, wins):
     start_game = True
@@ -12,28 +9,31 @@ def player_and_dealer_setup(shuffled_deck, card_values, bot_plays, wins):
     dealer_value = sum(card_values[card] for card in dealer_hand)
 
     # prints the dealers hand
-    print_when_player_plays(f"----------dealer hand ---------", bot_plays)
+    if not bot_plays:
+        print(f"----------dealer hand ---------")
 
     # checks for and skips dealer turn on blackjack, the player will still be checked for blackjack
     if dealer_value == 21:
-        print_when_player_plays(
-            "dealer has blackjack\n"
-            f"dealer hand: {" and ".join(dealer_hand)}\n",
-            bot_plays)
+
+        if not bot_plays:
+            print("dealer has blackjack\n"
+                 f"dealer hand: {" and ".join(dealer_hand)}\n")
         dealer_hand = "blackjack"
         start_game = False
 
     # prints the dealers card
     else:
-        print_when_player_plays(
-            f"dealer hand {dealer_hand[0]}\n"
-            f"Dealer hand value {card_values[dealer_hand[0]]}\n",
-            bot_plays)
+        if not bot_plays:
+            print(f"dealer hand {dealer_hand[0]}\n"
+                  f"Dealer hand value {card_values[dealer_hand[0]]}\n")
 
     # checks for and skips player turn on blackjack
     if player_value == 21:
         player_hand = "blackjack"
-        print_when_player_plays("--- Blackjack!---\n", bot_plays)
+
+        if not bot_plays:
+            print("--- Blackjack!---\n")
+
         start_game = False
 
     # gives the winner when the game is skipped

@@ -18,7 +18,7 @@ def choose_action(state, epsilon, q_table):
 
     # creates a random decision for randomized training and when the q values of hit and stand are the same
     if random.random() < epsilon or action == "random":
-        if epsilon > 0.0001:
+        if epsilon > 0.0005:
             epsilon *= 0.995
         else:
             epsilon = 0
