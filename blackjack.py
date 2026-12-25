@@ -56,7 +56,7 @@ def blackjack(bot_plays):
 
                 # trains the bot
                 if bot_plays:
-                    q_table = train(state_action_list, winner, learn_rate, rewards, q_table)
+                    q_table = train(state_action_list, winner, learn_rate, rewards, q_table, player_hand)
                 # lets the user play again
                 elif not bot_plays:
                     play = choice("play again",
