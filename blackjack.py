@@ -9,9 +9,9 @@ from utils.results_and_setup.results import results
 from utils.results_and_setup.setup import one_time_setup, one_time_bot_setup, game_reset_setup
 
 
-def blackjack():
+def blackjack(bot_plays):
     # setup
-    bot_plays, deck, suits, wins, rounds, info_print_rounds = one_time_setup()
+    deck, suits, wins, rounds, info_print_rounds = one_time_setup(bot_plays)
 
     # extra setup for the bot
     if bot_plays:
@@ -79,4 +79,4 @@ def blackjack():
 
 
 if __name__ == "__main__":
-    q_table = blackjack()
+    q_table = blackjack(False)

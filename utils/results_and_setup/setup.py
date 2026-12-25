@@ -1,16 +1,10 @@
 import random
 
-from utils.gameplay.choice import choice
-
-
 # setups for the game
 
 # setup for the game that has to be done 1 time at the beginning
-def one_time_setup():
-    # lets the user pick between playing themselves or using the bot
-    bot_plays = choice("use bot? (n to play yourself)",
-                       "training bot",
-                       "starting game")
+def one_time_setup(bot_plays):
+
     if bot_plays:
         # the amount of rounds the bot will play
         rounds = 1000000
@@ -29,7 +23,7 @@ def one_time_setup():
     # setup for the win counter
     wins = {"player": 0, "draw": 0, "dealer": 0}
 
-    return bot_plays, deck, suits, wins, rounds, info_print_rounds
+    return deck, suits, wins, rounds, info_print_rounds
 
 
 # setup for the bot that has to be done 1 time at the beginning
