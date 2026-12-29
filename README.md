@@ -30,8 +30,7 @@ the Q table and the best action for each state are outputted in a dataframe(q_ta
 
 Go to the [official jupyter site](https://jupyter.org/try-jupyter/tree/) 
 and copy the whole unzipped file in here and open the blackjack_bot.ipynb file.  
-Press the restart the kernel and run all cells button at the top of the page it looks like this: 
-![button](readme_images/Restart_the_kernel_and_run_al_the_cells_button.png)  
+Press the restart the kernel and run all cells button at the top of the page it looks like two arrows >>  
 All the outputs should now be outputted under the codeblocks, not all codeblocks have on output.
 
 ---
