@@ -1,32 +1,23 @@
-class Setting:
-    def __init__(self, name: str, default_value: float,trained_value: float, max_value: int, min_value: int):
-        self.name = name
-        self.default_value = default_value
-        self.trained_value = trained_value # no training has been done so this will be 0
-        self.max_value = max_value
-        self.min_value = min_value
+def bot_config():
 
-    def train(self):
-        print("Training Setting")
-        high_num = (self.trained_value + self.max_value)/2
-        low_num = (self.trained_value + self.min_value)/2
+    # not trainable
 
-        """
-        winrate_high_num = train_bot_with_high_setting
-        winrate_low_num = train_bot_with_low_setting
-        winrate_current_num = train_bot_with_currant_setting
-        
-        take the num of the higher winrate, if the trained_num is the best keep tat and lower the learn_rate
-        
-        trained_num = trained_num + learn_rate * (winner_num - trained_num)
-        
-        learn_rate decays over time
-        """
+    # the amount of rounds the bot will play
+    rounds = 1000000
+    # every this amount of rounds info will be printed to the consol
+    info_print_rounds = 100000
 
-    def __str__(self) -> str:
-        return f"{self.name}: default value {self.default_value} trained value {self.trained_value} max value {self.max_value}, min value {self.min_value}"
+    # trainable
 
+    # how random the bot will play, default is 0.5, higher = more random
+    epsilon = 0.5
+    # how fast the makes changes to the q_table default is 0.1 higher = bigger changes on learning
+    learn_rate = 0.1
+    # rewards for the bots based on who has won, default = 1, -0.5, -1
+    rewards = {"player": 1, "draw": 0, "dealer": -1}
+    # increases the reward for when the bot drew cards after the currant hand
+    card_location_reward_strength = 0.1
+    # decreases reward when the bot had busts
+    bust_reward = -0.1
 
-epsilon = Setting("epsilon", 0.5, 0, 1, 0)
-multiple_card_drawing_reward = Setting("multiple_card_drawing_reward", 0.1, 0, 5, 0)
-
+    return rounds, info_print_rounds, epsilon, learn_rate, rewards, card_location_reward_strength, bust_reward

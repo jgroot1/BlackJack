@@ -6,16 +6,18 @@ from utils.gameplay.dealer_turn import dealer_turn
 from utils.gameplay.player_turn import player_turn
 from utils.results_and_setup.player_and_dealer_setup import player_and_dealer_setup
 from utils.results_and_setup.results import results
-from utils.results_and_setup.setup import one_time_setup, one_time_bot_setup, game_reset_setup
+from utils.results_and_setup.setup import one_time_setup, game_reset_setup
+from config import bot_config
 
 
 def blackjack(bot_plays):
     # setup
-    deck, suits, wins, rounds, info_print_rounds = one_time_setup(bot_plays)
+    deck, suits, wins, rounds = one_time_setup()
 
     # extra setup for the bot
     if bot_plays:
-        epsilon, learn_rate, rewards, q_table = one_time_bot_setup()
+        q_table = {}
+        rounds, info_print_rounds, epsilon, learn_rate, rewards, card_location_reward_strength, bust_reward = bot_config()
 
     # game loop
     play = True
@@ -56,7 +58,7 @@ def blackjack(bot_plays):
 
                 # trains the bot
                 if bot_plays:
-                    q_table = train(state_action_list, winner, learn_rate, rewards, q_table, player_hand)
+                    q_table = train(state_action_list, winner, learn_rate, rewards, card_location_reward_strength, bust_reward, q_table, player_hand)
                 # lets the user play again
                 elif not bot_plays:
                     play = choice("play again",
@@ -72,11 +74,11 @@ def blackjack(bot_plays):
         round_num += 1
         # prints info of the last round
         print_info(wins, info_print_rounds, round_num, q_table)
-        return q_table
+        return q_table, wins
 
     elif not bot_plays:
         return None
 
 
 if __name__ == "__main__":
-    q_table = blackjack(False)
+    blackjack(False)
