@@ -74,7 +74,7 @@ def blackjack(bot_plays):
         round_num += 1
         # prints info of the last round
         print_info(wins, info_print_rounds, round_num, q_table)
-        return q_table, wins
+        return q_table
 
     elif not bot_plays:
         return None
