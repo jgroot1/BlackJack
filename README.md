@@ -24,11 +24,11 @@ the dealers turn and the results and asks if you want to play again.
 Run the blackjack_bot.ipynb, and run all the codeblocks.  
 This will train to bot so your device will be under a load for a short time.  
 The notebook will output 3 things: training progres, the Q table and the best action for each state.  
-the Q table and the best action for each state are outputted in a dataframe(q_table_df and state_action_df)  
+the Q table and the best action for each state are outputted in a dataframe(q_table_df and state_action_df)
 
 #### Running the .ipynb file
 
-Go to the [official jupyter site](https://jupyter.org/try-jupyter/tree/) 
+Go to the [official jupyter site](https://jupyter.org/try-jupyter/tree/)
 and copy the whole unzipped file in here and open the blackjack_bot.ipynb file.  
 Press the restart the kernel and run all cells button at the top of the page it looks like two arrows >>  
 All the outputs should now be outputted under the codeblocks, not all codeblocks have on output.
@@ -36,5 +36,6 @@ All the outputs should now be outputted under the codeblocks, not all codeblocks
 ---
 
 ### Configuration
+
 At the moment all the configuration for the bot is in utils/results_and_setup/setup.py.  
 The way of configuration will be changed to 3 separate files: bot config, learn output config, game setup. 

@@ -13,7 +13,7 @@ def ace_converter(hand, card_values, bot_plays):
 
             if not bot_plays:
                 print(f"{ace} now has a value of one\n"
-                f"hand value changed to {hand_value}\n")
+                      f"hand value changed to {hand_value}\n")
 
         elif hand_value <= 21:
             return hand, card_values

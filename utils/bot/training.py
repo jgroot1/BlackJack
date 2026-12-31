@@ -1,6 +1,6 @@
 # trains the bot by changing the q_table
-def train(state_action_list, winner, learn_rate, rewards, card_location_reward_strength, bust_reward, q_table, player_hand):
-
+def train(state_action_list, winner, learn_rate, rewards, card_location_reward_strength, bust_reward, q_table,
+          player_hand):
     # checks every action and their result in 1 game
     for state_action in state_action_list:
         extra_reward = 0
@@ -21,5 +21,5 @@ def train(state_action_list, winner, learn_rate, rewards, card_location_reward_s
 
         # changes the q_table
         q_table[state_action] = (
-        q_table[state_action] + learn_rate * ((rewards[winner] + extra_reward) - q_table[state_action]))
+                q_table[state_action] + learn_rate * ((rewards[winner] + extra_reward) - q_table[state_action]))
     return q_table

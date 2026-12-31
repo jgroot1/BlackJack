@@ -17,7 +17,7 @@ def player_and_dealer_setup(shuffled_deck, card_values, bot_plays, wins):
 
         if not bot_plays:
             print("dealer has blackjack\n"
-                 f"dealer hand: {" and ".join(dealer_hand)}\n")
+                  f"dealer hand: {" and ".join(dealer_hand)}\n")
         dealer_hand = "blackjack"
         start_game = False
 

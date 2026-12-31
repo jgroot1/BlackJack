@@ -11,8 +11,8 @@ def dealer_turn(dealer_hand, shuffled_deck, card_values, player_hand, bot_plays)
     dealer_value = sum(card_values[card] for card in dealer_hand)
     if not bot_plays:
         print("----------dealer turn ---------\n"
-            f"dealer hand {", ".join(dealer_hand)}\n"
-            f"dealer value {dealer_value}")
+              f"dealer hand {", ".join(dealer_hand)}\n"
+              f"dealer value {dealer_value}")
 
     while True:
         # dealer draws while total card value of the dealer lower than 16
@@ -25,8 +25,8 @@ def dealer_turn(dealer_hand, shuffled_deck, card_values, player_hand, bot_plays)
             dealer_value = sum(card_values[card] for card in dealer_hand)
             if not bot_plays:
                 print("----------dealer hand ---------\n"
-                    f"dealer hand {", ".join(dealer_hand)}\n"
-                    f"dealer value {dealer_value}\n")
+                      f"dealer hand {", ".join(dealer_hand)}\n"
+                      f"dealer value {dealer_value}\n")
 
         # handling hand values higher than 21 with aces
         if dealer_value > 21:

@@ -1,10 +1,10 @@
 import random
 
+
 # setups for the game
 
 # setup for the game that has to be done 1 time at the beginning
 def one_time_setup():
-
     # this is made so the bot can play many rounds, to changed that use config.py
     rounds = 1
 

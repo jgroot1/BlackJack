@@ -1,9 +1,8 @@
 def bot_config():
-
     # not trainable
 
     # the amount of rounds the bot will play
-    rounds = 10000000
+    rounds = 1000000
     # every this amount of rounds info will be printed to the consol
     info_print_rounds = 100000
 
