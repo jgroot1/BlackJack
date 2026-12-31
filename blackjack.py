@@ -17,7 +17,7 @@ def blackjack(bot_plays):
     # extra setup for the bot
     if bot_plays:
         q_table = {}
-        rounds, info_print_rounds, epsilon, learn_rate, rewards, card_location_reward_strength, bust_reward = bot_config()
+        rounds, info_print_rounds, epsilon, epsilon_decay, learn_rate, rewards, card_location_reward_strength, bust_reward, usable_ace_reward = bot_config()
 
     # game loop
     play = True
@@ -42,7 +42,7 @@ def blackjack(bot_plays):
                 if bot_plays:
                     # the bots turn
                     player_hand, shuffled_deck, card_values, state_action_list, epsilon = bot_turn(
-                        player_hand, dealer_hand, shuffled_deck, card_values, bot_plays, epsilon, q_table)
+                        player_hand, dealer_hand, shuffled_deck, card_values, bot_plays, epsilon, epsilon_decay, q_table)
 
                 # player turn
                 elif not bot_plays:

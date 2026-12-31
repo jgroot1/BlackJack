@@ -4,7 +4,7 @@ from utils.gameplay.ace_converter import ace_converter
 
 # the turn of the bot
 def bot_turn(player_hand, dealer_hand, shuffled_deck,
-             card_values, bot_plays, epsilon, q_table):
+             card_values, bot_plays, epsilon, epsilon_decay, q_table):
     state_action_list = []
 
     # loops the turn until its over
@@ -27,7 +27,7 @@ def bot_turn(player_hand, dealer_hand, shuffled_deck,
 
         # chooses an action if the hand value is 21 or smaller
         if player_value <= 21:
-            action, epsilon = choose_action(state, epsilon, q_table)
+            action, epsilon = choose_action(state, epsilon, epsilon_decay, q_table)
             state_action_list += [(state, action)]
 
             # draws card on hit
