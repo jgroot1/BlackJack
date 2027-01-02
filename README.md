@@ -37,5 +37,5 @@ All the outputs should now be outputted under the codeblocks, not all codeblocks
 
 ### Configuration
 
-At the moment all the configuration for the bot is in utils/results_and_setup/setup.py.  
-The way of configuration will be changed to 3 separate files: bot config, learn output config, game setup. 
+All the configuration for the bot is in config.py,  
+this file will be written over of when using the config training
