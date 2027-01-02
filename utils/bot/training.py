@@ -1,6 +1,9 @@
 # trains the bot by changing the q_table
-def train(state_action_list, winner, learn_rate, rewards, card_location_reward_strength, bust_reward, q_table,
-          player_hand):
+def train(state_action_list: list, winner: str, learn_rate: float, rewards: dict, card_location_reward_strength: float, bust_reward: float, q_table:dict,
+          player_hand:list):
+    """Function that trains the bot by adding and changes things in the q table,
+    the training uses as input info about the game that was just played, and as output the new q table."""
+
     # checks every action and their result in 1 game
     for state_action in state_action_list:
         extra_reward = 0
@@ -12,8 +15,8 @@ def train(state_action_list, winner, learn_rate, rewards, card_location_reward_s
             q_table[state_action] = 0
 
         # gives an extra reward if another turn is taken after the current turn
-        location = state_action_list.index(state_action)
-        extra_reward_weight = abs(location - len(state_action_list) + 1)
+        location: int = state_action_list.index(state_action)
+        extra_reward_weight: int = abs(location - len(state_action_list) + 1)
         extra_reward += extra_reward_weight * card_location_reward_strength
 
         if player_hand == "bust" and state_action in state_action_list[-1:]:
