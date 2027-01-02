@@ -7,6 +7,3 @@ def print_info(wins, info_print_rounds, round_num, q_table):
               f"draw: {wins["draw"] / round_num} "
               f"dealer: {wins["dealer"] / round_num}\n"
               f"rounds played: {round_num}\n")
-        # writes the q_table to a file: q_table.txt
-        with open("q_table.txt", "w") as f:
-            f.write(str(q_table))

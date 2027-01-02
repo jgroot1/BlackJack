@@ -76,6 +76,11 @@ def blackjack(bot_plays):
         round_num += 1
         # prints info of the last round
         print_info(wins, info_print_rounds, round_num, q_table)
+
+        # writes the q_table to a file: q_table.txt
+        with open("q_table.txt", "w") as f:
+            f.write(str(q_table))
+
         return q_table, wins
 
     elif not bot_plays:
